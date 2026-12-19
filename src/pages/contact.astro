@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactForm from "../components/ContactForm.astro";
+
+const pageTitle = "Contact";
+const description = "Contact form for mleroux.me";
+---
+
+<BaseLayout pageTitle={pageTitle} description={description}>
+  <h1>{pageTitle}</h1>
+
+  <section class="mb-8">
+    <p>I'd love to hear from you, so leave me a message.</p>
+  </section>
+
+  <ContactForm />
+</BaseLayout>

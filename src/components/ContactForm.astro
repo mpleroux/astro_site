@@ -1,0 +1,66 @@
+---
+// Share one set of field styles so every input looks the same
+const fieldClass =
+  "w-full rounded-lg border border-page-text/40 bg-nav px-3 py-2 text-page-text focus:outline-2 focus:outline-offset-2 focus:outline-btn-primary";
+---
+
+<!-- Let Netlify detect this form at deploy and store its submissions -->
+<form
+  id="contact-form"
+  name="contact"
+  method="POST"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  class="flex flex-col gap-4">
+  <!-- Set the subject line of the notification email -->
+  <input type="hidden" name="subject" value="New message from mleroux.me" />
+
+  <!-- Catch spam bots, which fill in every field, while staying invisible to people -->
+  <p class="hidden">
+    <label>
+      Leave this empty:
+      <input name="bot-field" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+
+  <label class="flex flex-col gap-1">
+    <span class="font-semibold">Name</span>
+    <input
+      type="text"
+      name="name"
+      autocomplete="name"
+      required
+      class={fieldClass}
+    />
+  </label>
+
+  <!-- Keep name="email" so Netlify uses it as the Reply-To address -->
+  <label class="flex flex-col gap-1">
+    <span class="font-semibold">Email</span>
+    <input
+      type="email"
+      name="email"
+      autocomplete="email"
+      required
+      class={fieldClass}
+    />
+  </label>
+
+  <label class="flex flex-col gap-1">
+    <span class="font-semibold">Message</span>
+    <textarea name="message" rows="6" required class={`${fieldClass} resize-y`}
+    ></textarea>
+  </label>
+
+  <button
+    type="submit"
+    class="btn-primary self-start disabled:cursor-wait disabled:opacity-60">
+    Send message
+  </button>
+
+  <p id="contact-status" role="status" class="mb-0"></p>
+</form>
+
+<script>
+  import "../scripts/contact-form.js";
+</script>
